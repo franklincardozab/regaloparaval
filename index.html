@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffdde1;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Corazones flotantes en CSS */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      transform: rotate(-45deg);
+      animation: float 8s infinite ease-in;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(-45deg) scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(-45deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Texto romántico */
+    .message {
+      position: relative;
+      z-index: 10;
+      font-size: 26px;
+      color: #a80038;
+      text-align: center;
+      max-width: 80%;
+      white-space: pre-line;
+    }
+    audio {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="message" id="message"></div>
+
+  <!-- Reproductor de música -->
+   <audio src="musica.mp3" controls></audio>
+
+  <script>
+    // Tu dedicatoria cortada en frases
+    const messages = [
+      "Bueno, primero que todo, obviamente... Feliz cumpleaños amor mío, te deseo lo mejor de este mundo, porque te lo mereces, eres una persona increíble, con mal carácter, pero me has hecho ver qué realmente no eres así, eres una chica dulce y que quiere que la quieran también.",
+      "Te deseo mucha vida y salud eternamente, porque quiero tenerte en mi vida hasta mi último suspiro.",
+      "Es ridículo como nos podemos llevar tan bien en poco tiempo, fue hasta la manera más loca de yo pedirte que sea mi pareja, pero eso no quita el hecho de que podríamos tener una conexión que se diferencia a cualquiera.",
+      "Contigo me siento bien, excelente, abrumado, nervioso, amado, feliz, alegre, emputado aveces jajajaja, pero nada de eso quita el hecho de quererte mucho.",
+      "Todavía no me explico como llegó ese sentimiento si prácticamente no nos hemos ni conocido bien, pero siento que contigo es como si ya lleváramos años conociéndonos.",
+      "Contigo me siento muy bien la verdad, solo espero que todo siga yendo por el buen camino, que dios me la bendiga y le de muchos años más de vida, que quiero estar ahí cuando cumpla todo lo que se quiera proponer.",
+      "Ya cumples 17, y me alegra muchísimo por vos, quería prepararte una fiesta como se la merece, pero por causas mayores no puedo, ya llegará el momento después diría yo, pero solo quiero verte siempre sonreír por más que te haga enojar jajajajaj.",
+      "Me gusta lidiar con vos amor.",
+      "Es que al mirarte, me llevas más allá de lo ordinario, mi mundo era blanco y negro hasta que ví tu luz, esa que me hace amarte cada día más, y agradezco a dios cada día por haberte cruzado en mi camino.",
+      "Pero no hay hombre más aterrorizado que el que tiene miedo a perderte, espero no perderte, por favor quédate, que te quiero mucho.",
+      "Y fuera de todo eso, quiero recordarte que eres una personita increíble, que puedes y vas a poder con todo lo que te propongas, eres más fuerte y valiente de lo que crees.",
+      "Tal vez no sea justo lo que te está pasando, pero recuerda que todo en la vida tiene un porqué, y yo voy a estar contigo en todo momento, apoyándote y dándote ánimos para que veas que no todo es gris en esta vida.",
+      "Por eso agradezco haberme permitido estar junto a ti en este día que de cualquier forma es especial, y más va a ser cuando te pida que seas mi esposa jajaja.",
+      "Te amo Valeria, recuerda siempre, que eres lo más bonito que me pudo haber pasado en esta vida, apareciste de repente cuando yo no buscaba nada, y de alguna forma hiciste tanto estrago en mi vida que al final me terminó dando paz.",
+      "Te quiero mi dora la exploradora... Que disfrutes tu día y te mando muchas bendiciones amore mío...",
+      "A veces duro todo el día pensándote simplemente para sentirte cerca de mí, y poder siempre recordar todo lo que hemos pasado.",
+      "No sé como mi conciencia te agarró tanto cariño, que hasta cuando estás mal, yo lo estoy igual, y me estresa que te la pases a veces muy deprimida por cosas que no debieron pasarte.",
+      "Eres tan fascinante que sé que la vida te lo compensará más de lo que te imaginas, solo tienes que estar lista para recibir todo lo bueno y todas esas bendiciones que poco a poco llegan.",
+      "Solo tienes que grabarte que lo que importa es tu felicidad y nada más, sal a comerte el mundo, sal de fiesta, diviértete, sonríe y sobre todo disfruta cada momento, que eso es lo único que uno se lleva amor.",
+      "Es mejor que recuerdes una buena vida feliz a estar llorando todos los días por cosas o personas que no valen ni una puta lágrima que derramas por ello.",
+      "Solo florece y sé esa Valeria que siempre has querido ser, esa Valeria de la cual estoy enamorado y quiero ver cómo te comes el mundo.",
+      "Te quiero más de lo que estas palabras podrían expresar y lo que tu pensamiento te haga creer, te quiero y te amo así tal cual eres, eres perfecta, hasta con tu mal carácter que fue lo que más me enamoró.",
+      "Feliz cumpleaños amor y sal a disfrutar tu día, que te importe lo demás, es tu día, no todos los años cumples 17."
+    ];
+
+    let messageIndex = 0;
+    let charIndex = 0;
+    const messageElement = document.getElementById("message");
+
+    function typeWriter() {
+      if (charIndex < messages[messageIndex].length) {
+        messageElement.innerHTML += messages[messageIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeWriter, 100);
+      } else {
+        setTimeout(() => {
+          messageElement.innerHTML = "";
+          messageIndex = (messageIndex + 1) % messages.length;
+          charIndex = 0;
+          typeWriter();
+        }, 2500);
+      }
+    }
+
+    typeWriter();
+
+    // Generar corazones flotantes
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
